@@ -23,15 +23,15 @@ if [ -n "${TMUX:-}" ] || pgrep -x tmux > /dev/null 2>&1; then
 fi
 
 # --- neovim: update all running instances ---
-SCHEME=$( [ "$MODE" = "dark" ] && echo "tokyonight-night" || echo "tokyonight-day" )
+BG=$( [ "$MODE" = "dark" ] && echo "dark" || echo "light" )
 for socket in $(find /tmp /var/folders -name "nvim.*" -type s 2>/dev/null); do
     nvim --server "$socket" \
-        --remote-expr "execute('colorscheme $SCHEME')" \
+        --remote-expr "execute('set background=$BG | colorscheme solarized')" \
         2>/dev/null || true
 done
 
 # --- iTerm2 ---
-PRESET=$( [ "$MODE" = "dark" ] && echo "tokyonight" || echo "tokyonight-day" )
+PRESET=$( [ "$MODE" = "dark" ] && echo "Solarized Dark" || echo "Solarized Light" )
 osascript 2>/dev/null <<APPLESCRIPT || true
     tell application "iTerm2"
         tell current session of current window

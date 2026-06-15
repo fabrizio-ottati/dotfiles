@@ -2,7 +2,7 @@ return {
   "nvim-lualine/lualine.nvim",
 opts = {
     options = {
-      theme = "tokyonight",
+      theme = "solarized",
       component_separators = "|",
       section_separators = "",
     },
