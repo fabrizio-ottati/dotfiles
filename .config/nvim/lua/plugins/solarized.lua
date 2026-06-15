@@ -4,10 +4,11 @@ return {
     lazy = false,
     priority = 1000,
     config = function()
-      require("solarized").setup({})
+      -- Selenized: the higher-contrast sibling of Solarized.
+      require("solarized").setup({ palette = "selenized" })
 
       -- Day/night driven by ~/.config/colormode ("dark" or "light").
-      -- Solarized shares one palette; the variant follows &background.
+      -- Selenized shares one palette; the variant follows &background.
       local colormode_file = vim.fn.expand("~/.config/colormode")
       local ok, lines = pcall(vim.fn.readfile, colormode_file)
       vim.o.background = (ok and lines[1] == "dark") and "dark" or "light"

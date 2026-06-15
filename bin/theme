@@ -31,7 +31,7 @@ for socket in $(find /tmp /var/folders -name "nvim.*" -type s 2>/dev/null); do
 done
 
 # --- iTerm2 ---
-PRESET=$( [ "$MODE" = "dark" ] && echo "Solarized Dark" || echo "Solarized Light" )
+PRESET=$( [ "$MODE" = "dark" ] && echo "Selenized Dark" || echo "Selenized Light" )
 osascript 2>/dev/null <<APPLESCRIPT || true
     tell application "iTerm2"
         tell current session of current window
