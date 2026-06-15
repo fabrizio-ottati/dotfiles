@@ -30,7 +30,7 @@ require("lazy").setup({
     { import = "plugins" },
   },
   defaults = { lazy = true },
-  install = { colorscheme = { "everforest" } },
+  install = { colorscheme = { "tokyonight" } },
   checker = { enabled = true },
   ui = {},
 })
