@@ -24,13 +24,14 @@ vim.cmd("syntax enable")
 require("options")
 require("mappings")
 require("autocmds")
+require("config.theme")
 
 require("lazy").setup({
   spec = {
     { import = "plugins" },
   },
   defaults = { lazy = true },
-  install = { colorscheme = { "solarized" } },
+  install = { colorscheme = { "antigravity" } },
   checker = { enabled = true },
   ui = {},
 })

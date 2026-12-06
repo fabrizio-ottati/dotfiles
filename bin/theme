@@ -26,16 +26,20 @@ fi
 BG=$( [ "$MODE" = "dark" ] && echo "dark" || echo "light" )
 for socket in $(find /tmp /var/folders -name "nvim.*" -type s 2>/dev/null); do
     nvim --server "$socket" \
-        --remote-expr "execute('set background=$BG | colorscheme solarized')" \
+        --remote-expr "execute('set background=$BG | colorscheme antigravity')" \
         2>/dev/null || true
 done
 
 # --- iTerm2 ---
-PRESET=$( [ "$MODE" = "dark" ] && echo "Selenized Dark" || echo "Selenized Light" )
+PRESET=$( [ "$MODE" = "dark" ] && echo "Antigravity Dark" || echo "Antigravity Light" )
 osascript 2>/dev/null <<APPLESCRIPT || true
     tell application "iTerm2"
-        tell current session of current window
-            set color preset to "$PRESET"
-        end tell
+        repeat with w in windows
+            repeat with t in tabs of w
+                repeat with s in sessions of t
+                    tell s to set color preset to "$PRESET"
+                end repeat
+            end repeat
+        end repeat
     end tell
 APPLESCRIPT

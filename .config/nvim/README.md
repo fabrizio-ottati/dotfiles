@@ -11,11 +11,11 @@ Neovim 0.12+. Plugins managed by [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ### Colorscheme
 
-- **[oceanic-next](https://github.com/mhartington/oceanic-next)** — OceanicNext dark theme. Loads eagerly so the UI doesn't flicker. Bold and italic terminal colours enabled.
+- **antigravity** (`colors/antigravity.lua`) — custom theme matching the Antigravity 2.0 Onyx Dark (`#070708`) and Onyx Light (`#FFFFFF`) palettes. Driven by `~/.config/colormode` with `:Dark` and `:Light` commands.
 
 ### Statusline
 
-- **[lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)** — statusline using the OceanicNext theme.
+- **[lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)** — statusline using the custom `antigravity` theme.
 - **[nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)** — filetype icons used by lualine.
 
 ### Syntax & Highlighting

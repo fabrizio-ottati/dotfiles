@@ -1,8 +1,9 @@
 return {
   "nvim-lualine/lualine.nvim",
-opts = {
+  event = "VeryLazy",
+  opts = {
     options = {
-      theme = "selenized",
+      theme = "antigravity",
       component_separators = "|",
       section_separators = "",
     },
