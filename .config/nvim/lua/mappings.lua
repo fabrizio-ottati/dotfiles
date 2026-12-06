@@ -20,6 +20,9 @@ map("n", "]d", vim.diagnostic.goto_next)
 --   <leader>ca    vim.lsp.buf.code_action
 
 -- Plugin-managed keys (defined in plugin spec `keys` tables):
---   <leader>e           neotree toggle          (neotree.lua)
---   <leader>ff/fg/fb    telescope files/grep/buffers
---   <leader>ls/ws/D     telescope LSP symbols/diagnostics
+--   <leader>e           snacks explorer toggle  (snacks.lua)
+--   <leader>ff/fg/fb    snacks picker files/grep/buffers
+--   <leader>ls/ws/D     snacks picker LSP symbols/diagnostics
+--   <leader>gg/gf/gl/gB snacks lazygit & gitbrowse
+--   <C-/>               snacks terminal toggle
+--   [[ / ]]             snacks LSP reference jump

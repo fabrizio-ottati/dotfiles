@@ -84,16 +84,13 @@ return {
       'lazy',
       'lazy_backdrop',
       'mason',
-      'snacks_dashboard',
-      'snacks_notif',
-      'snacks_win',
     }
 
     vim.api.nvim_create_autocmd('FileType', {
       group = group,
       desc = 'Enable treesitter highlighting and indentation (non-blocking)',
       callback = function(event)
-        if vim.tbl_contains(ignore_filetypes, event.match) then
+        if vim.tbl_contains(ignore_filetypes, event.match) or event.match:find('^snacks_') then
           return
         end
 

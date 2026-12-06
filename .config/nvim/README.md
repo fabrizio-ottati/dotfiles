@@ -39,11 +39,9 @@ Neovim 0.12+. Plugins managed by [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 - **[conform.nvim](https://github.com/stevearc/conform.nvim)** — formats on save. Formatters: `clang-format` (C/C++), `ruff` (Python). Falls back to LSP formatting for other filetypes.
 
-### Navigation
+### Navigation, Terminal & QoL
 
-- **[telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)** (`0.1.x`) — fuzzy finder for files, live grep, buffers, and LSP symbols. Backed by [plenary.nvim](https://github.com/nvim-lua/plenary.nvim).
-- **[neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim)** (`v3.x`) — file explorer. Auto-closes on file open, follows the current file, pure-text mode (no icons).
-
-### Terminal
-
-- **[toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim)** — floating terminal with a curved border. Also provides a persistent lazygit terminal.
+- **[snacks.nvim](https://github.com/folke/snacks.nvim)** — unified quality-of-life suite:
+  - **Picker & Explorer**: fuzzy finder (`files`, `grep`, `buffers`, LSP symbols, diagnostics) and sidebar file explorer (auto-closes on file open).
+  - **Terminal & Git**: toggleable floating terminal, persistent `lazygit` integration, and `gitbrowse`.
+  - **UI & Editor**: startup `dashboard`, `notifier`, `indent` & `scope` guides, LSP `words` reference jumping, `statuscolumn`, `input`, `bigfile`, and `quickfile`.
