@@ -26,8 +26,9 @@ Neovim 0.12+. Plugins managed by [lazy.nvim](https://github.com/folke/lazy.nvim)
 ### LSP
 
 - **[nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)** — configures language servers.
-- **[mason.nvim](https://github.com/williamboman/mason.nvim)** — installs and manages LSP servers, linters, and formatters.
-- **[mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim)** — bridges mason and lspconfig. Auto-installs: `pyright` (Python), `rust_analyzer` (Rust), `clangd` (C/C++/MLIR — extended with `--mlir-tidy` and mlir filetype support).
+- **[mason.nvim](https://github.com/mason-org/mason.nvim)** — installs and manages LSP servers, linters, and formatters.
+- **[mason-lspconfig.nvim](https://github.com/mason-org/mason-lspconfig.nvim)** — bridges mason and lspconfig. Auto-installs: `pyright` (Python), `clangd` (C/C++/MLIR — extended with `--clang-tidy` and mlir filetype support).
+- **`rust_analyzer`** (Rust) — provided by the `rustup` toolchain (`rustup component add rust-analyzer`) rather than Mason so its version always matches `rustc`.
 
 ### Completion
 
@@ -36,7 +37,7 @@ Neovim 0.12+. Plugins managed by [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ### Formatting
 
-- **[conform.nvim](https://github.com/stevearc/conform.nvim)** — formats on save. Formatters: `clang-format` (C/C++), `ruff` (Python). Falls back to LSP formatting for other filetypes.
+- **[conform.nvim](https://github.com/stevearc/conform.nvim)** — formats on save. Formatters: `clang-format` (C/C++), `ruff` (Python), `rustfmt` (Rust). Falls back to LSP formatting for other filetypes.
 
 ### Navigation, Terminal & QoL
 
