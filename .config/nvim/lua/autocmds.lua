@@ -1,5 +1,7 @@
 vim.filetype.add {
   extension = {
+    fab = "fablang",
+    imp = "lisp",
     mlir = "mlir",
     ron = "ron",
     td = "tablegen",

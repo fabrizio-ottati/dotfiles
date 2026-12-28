@@ -35,6 +35,23 @@ return {
     end
 
     vim.api.nvim_create_autocmd('User', {
+      pattern = 'TSUpdate',
+      callback = function()
+        local fablang_path = vim.fn.expand('~/code/gpucompiler-wspace/gpurc/treesitter')
+        if vim.uv.fs_stat(fablang_path) then
+          require('nvim-treesitter.parsers').fablang = {
+            install_info = {
+              path = fablang_path,
+              generate = true,
+              generate_from_json = false,
+              queries = 'queries',
+            },
+          }
+        end
+      end,
+    })
+
+    vim.api.nvim_create_autocmd('User', {
       pattern = 'LazyDone',
       once = true,
       callback = function()
@@ -43,12 +60,14 @@ return {
           'bash',
           'c',
           'cpp',
+          'fablang',
           'llvm',
           'lua',
           'markdown',
           'mlir',
           'python',
           'ron',
+          'rust',
           'tablegen',
           'toml',
           'vim',
@@ -106,8 +125,6 @@ return {
         else
           table.insert(parsers_pending, { buf = buf, lang = lang })
         end
-
-        ts.install({ lang })
       end,
     })
   end,

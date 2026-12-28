@@ -20,7 +20,7 @@ Neovim 0.12+. Plugins managed by [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ### Syntax & Highlighting
 
-- **[nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)** (`branch: main` — Neovim 0.12+ rewrite) — parser-based syntax highlighting and indentation. Installed parsers: lua, vim, vimdoc, python, c, cpp, bash, llvm, mlir, tablegen.
+- **[nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)** (`branch: main` — Neovim 0.12+ rewrite) — parser-based syntax highlighting and indentation. Installed parsers: asm, bash, c, cpp, fablang (local), llvm, lua, markdown, mlir, python, ron, rust, tablegen, toml, vim, vimdoc.
 - **[rainbow-delimiters.nvim](https://github.com/HiPhish/rainbow-delimiters.nvim)** — colours nested brackets via treesitter. Loaded as a treesitter dependency.
 
 ### LSP
