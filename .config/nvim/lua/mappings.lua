@@ -9,10 +9,6 @@ map("n", "<C-j>", "<C-w>j")
 map("n", "<C-k>", "<C-w>k")
 map("n", "<C-l>", "<C-w>l")
 
--- Diagnostic navigation
-map("n", "[d", vim.diagnostic.goto_prev)
-map("n", "]d", vim.diagnostic.goto_next)
-
 -- LSP keymaps (buffer-local, set on LspAttach in autocmds.lua):
 --   gd            vim.lsp.buf.definition
 --   K             vim.lsp.buf.hover
@@ -26,3 +22,6 @@ map("n", "]d", vim.diagnostic.goto_next)
 --   <leader>gg/gf/gl/gB snacks lazygit & gitbrowse
 --   <C-/>               snacks terminal toggle
 --   [[ / ]]             snacks LSP reference jump
+
+-- Switching between buffers
+map("n", "<leader><leader>", "<C-^>")

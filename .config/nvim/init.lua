@@ -18,9 +18,6 @@ vim.opt.rtp:prepend(lazypath)
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
-vim.cmd("filetype plugin on")
-vim.cmd("syntax enable")
-
 require("options")
 require("mappings")
 require("autocmds")
