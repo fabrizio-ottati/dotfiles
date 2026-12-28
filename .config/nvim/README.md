@@ -31,9 +31,8 @@ Neovim 0.12+. Plugins managed by [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ### Completion
 
-- **[nvim-cmp](https://github.com/hrsh7th/nvim-cmp)** — completion engine.
-- **[LuaSnip](https://github.com/L3MON4D3/LuaSnip)** — snippet engine integrated with nvim-cmp.
-- Sources in priority order: LSP → snippets → buffer text → file paths.
+- **[blink.cmp](https://github.com/saghen/blink.cmp)** — completion engine with built-in Rust fuzzy matcher and native `vim.snippet` support.
+- Sources: LSP, file paths, snippets, and buffer text.
 
 ### Formatting
 
