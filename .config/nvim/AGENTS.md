@@ -14,7 +14,7 @@
 
 Never modify files or create commits without first drafting a plan and getting explicit approval.
 
-After modifying any plugin config, run the test suite headlessly and confirm all 18 tests pass before reporting the task complete or committing:
+After modifying any plugin config, run the test suite headlessly and confirm all tests pass before reporting the task complete or committing:
 
 ```bash
 cd /Users/fab/.config/nvim && nvim --headless \
@@ -25,6 +25,4 @@ cd /Users/fab/.config/nvim && nvim --headless \
 
 ## Commit style
 
-`[scope] Short description.`
-
-Add a body only if the commit includes a lot of changes or requires more details. Scope reflects the config area being changed: `lsp`, `treesitter`, `telescope`, `mappings`, `options`, etc.
+Follow [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/#specification).
