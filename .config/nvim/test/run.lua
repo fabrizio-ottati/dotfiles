@@ -1,7 +1,7 @@
 -- Test runner for nvim config
 -- Usage: :source test/run.lua
 
-require("lazy").load({ plugins = { "nvim-treesitter", "conform.nvim", "nvim-lspconfig" } })
+require("lazy").load({ plugins = { "nvim-treesitter", "conform.nvim", "nvim-lspconfig", "blink.cmp" } })
 
 local config_dir = vim.fn.stdpath("config")
 local results = {}
@@ -25,6 +25,7 @@ local ts_cases = {
   { file = "treesitter/sample.txt",  lang = "vimdoc" },
   { file = "treesitter/sample.md",   lang = "markdown" },
   { file = "treesitter/sample.toml", lang = "toml" },
+  { file = "lsp/sample.rs",          lang = "rust" },
 }
 
 for _, tc in ipairs(ts_cases) do
@@ -47,6 +48,7 @@ local conform_cases = {
   { file = "conform/sample.py",  ft = "python" },
   { file = "conform/sample.c",   ft = "c" },
   { file = "conform/sample.cpp", ft = "cpp" },
+  { file = "lsp/sample.rs",      ft = "rust" },
 }
 
 for _, tc in ipairs(conform_cases) do
@@ -70,9 +72,8 @@ local lsp_cases = {
   { file = "lsp/sample.py",   ft = "python", server = "pyright" },
   { file = "lsp/sample.cpp",  ft = "cpp",    server = "clangd" },
   { file = "lsp/sample.mlir", ft = "mlir",   server = "clangd" },
+  { file = "lsp/sample.rs",   ft = "rust",   server = "rust_analyzer" },
 }
-
-local lsp_pending = #lsp_cases
 
 for _, tc in ipairs(lsp_cases) do
   local path = config_dir .. "/test/" .. tc.file
@@ -99,6 +100,16 @@ for _, tc in ipairs(lsp_cases) do
 
   if attached then pass(name) else fail(name, "server did not attach") end
   vim.api.nvim_buf_delete(bufnr, { force = true })
+end
+
+-- ---------------------------------------------------------------------------
+-- Completion suite
+-- ---------------------------------------------------------------------------
+local cmp_ok, blink = pcall(require, "blink.cmp")
+if cmp_ok and type(blink.get_lsp_capabilities) == "function" then
+  pass("completion/blink.cmp")
+else
+  fail("completion/blink.cmp", cmp_ok and "missing get_lsp_capabilities" or blink)
 end
 
 -- ---------------------------------------------------------------------------
