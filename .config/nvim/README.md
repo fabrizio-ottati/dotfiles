@@ -11,7 +11,7 @@ Neovim 0.12+. Plugins managed by [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ### Colorscheme
 
-- **antigravity** (`colors/antigravity.lua`) — custom theme matching the Antigravity 2.0 Onyx Dark (`#070708`) and Onyx Light (`#FFFFFF`) palettes. Driven by `~/.config/colormode` with `:Dark` and `:Light` commands.
+- **antigravity** (`colors/antigravity.lua`) — custom theme matching the Antigravity 2.0 Onyx Dark (`#070708`) and Onyx Light (`#FFFFFF`) palettes. Defaults to dark with manual `:Dark` and `:Light` commands.
 
 ### Statusline
 
