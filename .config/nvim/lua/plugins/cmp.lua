@@ -5,6 +5,9 @@ return {
   ---@module "blink.cmp"
   ---@type blink.cmp.Config
   opts = {
+    enabled = function()
+      return not vim.tbl_contains({ "markdown" }, vim.bo.filetype)
+    end,
     keymap = {
       preset = "none",
       ["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },

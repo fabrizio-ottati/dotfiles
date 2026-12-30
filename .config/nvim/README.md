@@ -32,7 +32,7 @@ Neovim 0.12+. Plugins managed by [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ### Completion
 
-- **[blink.cmp](https://github.com/saghen/blink.cmp)** — completion engine with built-in Rust fuzzy matcher and native `vim.snippet` support.
+- **[blink.cmp](https://github.com/saghen/blink.cmp)** — completion engine with built-in Rust fuzzy matcher and native `vim.snippet` support. Disabled for Markdown buffers.
 - Sources: LSP, file paths, snippets, and buffer text.
 
 ### Formatting
