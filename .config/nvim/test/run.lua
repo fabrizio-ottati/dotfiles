@@ -112,6 +112,33 @@ else
   fail("completion/blink.cmp", cmp_ok and "missing get_lsp_capabilities" or blink)
 end
 
+local cmp_cfg_ok, blink_cfg = pcall(require, "blink.cmp.config")
+if cmp_cfg_ok and type(blink_cfg.enabled) == "function" then
+  local md_buf = vim.fn.bufadd(config_dir .. "/test/treesitter/sample.md")
+  vim.fn.bufload(md_buf)
+  vim.bo[md_buf].filetype = "markdown"
+  vim.api.nvim_set_current_buf(md_buf)
+  if not blink_cfg.enabled() then
+    pass("completion/disabled-in-markdown")
+  else
+    fail("completion/disabled-in-markdown", "expected completion to be disabled for markdown")
+  end
+  vim.api.nvim_buf_delete(md_buf, { force = true })
+
+  local lua_buf = vim.fn.bufadd(config_dir .. "/test/treesitter/sample.lua")
+  vim.fn.bufload(lua_buf)
+  vim.bo[lua_buf].filetype = "lua"
+  vim.api.nvim_set_current_buf(lua_buf)
+  if blink_cfg.enabled() then
+    pass("completion/enabled-in-lua")
+  else
+    fail("completion/enabled-in-lua", "expected completion to be enabled for lua")
+  end
+  vim.api.nvim_buf_delete(lua_buf, { force = true })
+else
+  fail("completion/markdown-check", cmp_cfg_ok and "missing blink.cmp.config.enabled" or blink_cfg)
+end
+
 -- ---------------------------------------------------------------------------
 -- Report
 -- ---------------------------------------------------------------------------
