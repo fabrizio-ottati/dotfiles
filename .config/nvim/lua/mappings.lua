@@ -3,6 +3,10 @@ local map = vim.keymap.set
 -- General
 map("n", "<Esc>", "<cmd>nohlsearch<cr>")
 
+-- Prevent accidental macro recording via bare `q` (which disables blink.cmp)
+map("n", "q", "<Nop>", { desc = "Disable accidental macro recording" })
+map("n", "<leader>q", "q", { desc = "Record macro" })
+
 -- Window navigation
 map("n", "<C-h>", "<C-w>h")
 map("n", "<C-j>", "<C-w>j")
